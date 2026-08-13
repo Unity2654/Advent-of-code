@@ -68,7 +68,7 @@ function Part1()
     return sizes[1] * sizes[2] * sizes[3]
 end
 
-
+print("Part 1 : "..Part1())
 
 --
 --- Part 2
@@ -103,4 +103,4 @@ while set:maxSize() ~= #coordinates do
     minindex = findLowestDistance()
 end
 
-print(coordinates[lastIndex[1]][1] * coordinates[lastIndex[2]][1])
+print("Part 2 : "..coordinates[lastIndex[1]][1] * coordinates[lastIndex[2]][1])

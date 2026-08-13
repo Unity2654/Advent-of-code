@@ -32,7 +32,7 @@ function maxArea()
     return max
 end
 
---print(maxArea())
+print("Part 1 : "..maxArea())
 
 --
 --- Part 2
@@ -169,5 +169,5 @@ function maxArea2()
     return max
 end
 
-print(maxArea2())
+print("Part 2 : "..maxArea2())
 

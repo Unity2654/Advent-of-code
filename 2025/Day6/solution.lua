@@ -59,7 +59,7 @@ res = 0
 for i,p in pairs(problems) do
     res = res + solve(i)
 end
---print(res)
+print("Part 1 : "..res)
 
 --
 --- Part 2
@@ -135,4 +135,4 @@ res = 0
 for i,p in pairs(problems) do
     res = res + solve(i)
 end
-print(res)
+print("Part 2 : "..res)

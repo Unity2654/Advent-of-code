@@ -51,6 +51,8 @@ function beam(start)
     return splits
 end
 
+print("Part 1 : "..beam(source))
+
 --
 --- Part 2
 --
@@ -76,4 +78,4 @@ function timelines(start)
     return 1
 end
 
-print(timelines(source))
+print("Part 2 : "..timelines(source))

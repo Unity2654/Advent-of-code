@@ -113,6 +113,8 @@ function Part1()
     return sum
 end
 
+print("Part 1 : "..Part1())
+
 --
 --- Part 2
 --
@@ -172,6 +174,6 @@ function Part2()
     return result
 end
 
-print(Part2())
+print("Part 2 : "..Part2())
 
 -- 16982
