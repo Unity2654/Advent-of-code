@@ -49,7 +49,7 @@ for _,z in pairs(zs) do
     res = res..resolve(z)
 end
 
-print(res.." => "..tonumber(res,2))
+print("Part 1 : "..tonumber(res,2))
 
 --
 -- Part 2
