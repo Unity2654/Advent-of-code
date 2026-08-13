@@ -56,4 +56,4 @@ for _,lock in pairs(locks) do
         if isMatching(key,lock) then count = count+1 end
     end
 end
-print(count)
+print("Part 1 : "..count)
