@@ -47,7 +47,7 @@ sum = 0
 for _,battery in pairs(batteries) do
     sum = sum + findBestCombination(battery)
 end
---print(sum)
+print("Part 1 : ".. sum)
 
 --
 --- Part 2
@@ -82,4 +82,4 @@ sum = 0
 for _,battery in pairs(batteries) do
     sum = sum + findBest(battery)
 end
-print(sum)
+print("Part 2 : "..sum)

@@ -4,7 +4,7 @@ max = 100
 
 -- Reading the content of the file
 lines = {}
-f = io.open("smallPuzzle.txt")
+f = io.open("puzzle.txt")
 line = f:read("*line")
 while(line) do
     table.insert(lines, line)
@@ -37,6 +37,8 @@ for _,i in pairs(lines) do
         psswd = psswd + 1
     end
 end
+
+print("Part 1 : "..psswd)
 
 --
 --- Part 2
@@ -79,4 +81,4 @@ psswd = 0
 for _,l in pairs(lines) do
 	psswd = psswd + countZeros(l)
 end
-print(psswd)
+print("Part 2 : "..psswd)

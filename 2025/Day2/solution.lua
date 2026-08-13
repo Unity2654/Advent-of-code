@@ -38,6 +38,8 @@ function part1()
 	return res
 end
 
+print("Part 1 : ".. part1())
+
 
 --
 --- Part 2
@@ -81,4 +83,4 @@ function part2()
 	return res
 end
 
-print(part2())
+print("Part 2 : "..part2())

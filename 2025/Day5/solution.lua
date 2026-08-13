@@ -36,6 +36,14 @@ function isWithinRange(number)
     return nil
 end
 
+validingredients = 0
+for _,i in pairs(ingredients) do
+    if isWithinRange(i) then
+        validingredients = validingredients + 1
+    end
+end
+print("Part 1 : "..validingredients)
+
 --
 --- Part 2
 --
@@ -65,4 +73,4 @@ function iterateOnPois(pois)
     return sum
 end
 
-print(iterateOnPois(computeAllRanges()))
+print("Part 2 : "..iterateOnPois(computeAllRanges()))

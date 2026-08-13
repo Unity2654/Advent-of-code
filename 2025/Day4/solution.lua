@@ -49,6 +49,8 @@ function part1()
     return accessible
 end
 
+print("Part 1 : "..part1())
+
 --
 --- Part 2
 --
@@ -72,4 +74,4 @@ while removed > 0 do
     totalRemoved = totalRemoved + removed
     removed = removeAccessible(grid)
 end
-print(totalRemoved)
+print("Part 2 : "..totalRemoved)
