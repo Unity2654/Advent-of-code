@@ -113,4 +113,4 @@ for i,e in pairs(regions) do
     end
 end
 
-print(validcount) -- For some reason, no area falls in the "unknown" part.
+print("Part 1 : "..validcount) -- For some reason, no area falls in the "unknown" part.

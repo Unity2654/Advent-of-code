@@ -37,6 +37,8 @@ function findPath(start, dest)
     return totalPaths
 end
 
+print("Part 1 : "..findPath("you","out"))
+
 --
 --- Part 2
 --
@@ -50,4 +52,4 @@ function findSegmentedPath(steps)
     return res
 end
 
-print(findSegmentedPath({"svr", "fft", "dac", "out"}) + findSegmentedPath({"svr", "dac", "fft", "out"}))
+print("Part 2 : "..(findSegmentedPath({"svr", "fft", "dac", "out"}) + findSegmentedPath({"svr", "dac", "fft", "out"})))
