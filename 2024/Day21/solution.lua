@@ -1,7 +1,7 @@
 require "vectors"
 -- Reading the input file
 input = {}
-f = io.open("puzzle.txt")
+f = io.open("smallPuzzle.txt")
 line = f:read("*line")
 while line do
     table.insert(input,line)
@@ -29,8 +29,8 @@ Remote[">"]=Vector.new(3,2)
 Remote["v"]=Vector.new(2,2)
 Remote["A"]=Vector.new(3,1)
 
-function toKey(curr,prev)
-    return curr.." "..prev
+function toKey(prev,curr)
+    return prev.." "..curr
 end
 
 f1 = io.open("solutions.txt")
@@ -39,15 +39,15 @@ routesRemote = {}
 line = f1:read("*line")
 while line ~= "" do
     local m = line:gmatch("(.+) (.+) (.+)")
-    curr,prev,val = m()
-    routesKeyPad[toKey(curr,prev)] = val
+    prev,curr,val = m()
+    routesKeyPad[toKey(prev,curr)] = val
     line = f1:read("*line")
 end
 line = f1:read("*line")
 while line do
     local m = line:gmatch("(.+) (.+) (.+)")
-    curr,prev,val = m()
-    routesRemote[toKey(curr,prev)] = val
+    prev,curr,val = m()
+    routesRemote[toKey(prev,curr)] = val
     line = f1:read("*line")
 end
 
@@ -59,7 +59,7 @@ function movements(inputString,routes)
     for inps in inputString:gmatch(".") do
         prev = curr
         curr = inps
-        res=res..routes[toKey(curr,prev)]
+        res=res..routes[toKey(prev,curr)]
     end
     return res
 end
