@@ -73,7 +73,7 @@ res=0
 for _,t in ipairs(set) do
     if hasT(t) then res=res+1 end
 end
-print(res)
+print("Part 1 : "..res)
 
 --
 -- Part 2
@@ -129,4 +129,4 @@ function greatestSets(graph)
     return String(greatest:toTable())
 end
 
-print(greatestSets(graph))
+print("Part 2 : "..greatestSets(graph))
