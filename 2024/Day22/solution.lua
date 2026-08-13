@@ -32,7 +32,7 @@ for _,e in ipairs(numbers) do
     sum = sum + apply(e,2000,secret)
 end
 
-print(sum)
+print("Part 1 : "..sum)
 
 
 --
@@ -71,4 +71,4 @@ max = 0
 for k,v in pairs(sequences) do
     if v>max then max=v end
 end
-print(max)
+print("Part 2 : "..max)
