@@ -22,8 +22,6 @@ All libraries are made by me unless specified otherwise.
 
 Lua/PriorityQueue.lua : unknown author. If you are the author of this software, please contact me for credit.
 
-# 2024
-Solved in 2024 using the LUA language.
-
-# 2025
-Solved in 2025 using the LUA language.
+# Years solved : 
+ - 2024,2025 using LUA
+ - Currently solving 2026 with LUA
