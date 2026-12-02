@@ -43,9 +43,5 @@ print("Part 1 : "..computeDistance(waypoints))
 wpValues["r"] = N
 
 table.sort(waypoints, function(a,b) return wpValues[b] < wpValues[a] end)
-for _,v in pairs(waypoints) do
-    io.write(v)
-end
-print()
 
 print("Part 2 : "..computeDistance(waypoints))
