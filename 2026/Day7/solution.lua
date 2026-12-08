@@ -1,3 +1,4 @@
+require("moreMath")
 -- Parsing the input
 ulocations = {}
 locations = {}
@@ -18,7 +19,6 @@ while line do
         movement[L] = {X,Y,A}
         table.insert(ulocations, L)
     end
-
     line = f:read("*line")
 end 
 
@@ -31,6 +31,7 @@ function solve(location)
     local toDo = {location}
     local i = 1
     while i > 0 do
+        print(i)
         local curr = toDo[i]
         if locations[curr] then
             i = i-1
@@ -76,28 +77,39 @@ print("Part 1 : "..math.floor(res[1])..","..math.floor(res[2]))
 --
 -- Part 2
 --
+function revertMovement(pos,mov)
+    return {-mov[1],-mov[2],pos}
+end
 
-function solveAll(t)
-    for _,e in pairs(t) do
-        solve(e)
+function revertAllMovements(movements)
+    for pos,mov in pairs(movements) do
+        if not movements[mov[3]] then
+            movements[mov[3]] = revertMovement(pos,mov)
+        end
     end
 end
 
-function getAmplitude(locations)
-    local minX,minY,maxX,maxY
-    for _,l in pairs(locations) do
-        local x,y = l[1],l[2]
-        if not minX or x < minX then minX = x end
-        if not maxX or x > maxX then maxX = x end
-        if not minY or y < minY then minY = y end
-        if not maxY or y > maxY then maxY = y end
-    end 
-    return minX,minY,maxX,maxY
+function solveAll(locations)
+    for _,loc in pairs(locations) do
+        solve(loc)
+    end
 end
 
-solveAll(ulocations)
-a,b,c,d = getAmplitude(locations)
-print(a,b,c,d)
+local slocs = 0
+for _,e in pairs(locations) do slocs = slocs + 1 end
+print(slocs)
 
---res = solve("X")
---print("Part 2 : "..math.floor(res[1])..","..math.floor(res[2]))
+solveAll(ulocations)
+
+local slocs = 0
+for _,e in pairs(locations) do slocs = slocs + 1 end
+print(slocs)
+
+revertAllMovements(movement)
+solveAll(ulocations)
+local slocs = 0
+for _,e in pairs(locations) do slocs = slocs + 1 end
+print(slocs)
+
+res = solve("X")
+print("Part 2 : "..math.floor(res[1])..","..math.floor(res[2]))
