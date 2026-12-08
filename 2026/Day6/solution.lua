@@ -1,7 +1,7 @@
 require "PriorityQueue";
 -- Parsing the input
 graph = {}
-f = io.open("smallPuzzle.txt")
+f = io.open("puzzle.txt")
 line = f:read("*line")
 while line do
     local sel = nil
@@ -112,8 +112,12 @@ print("Part 1 : "..getCenter(graph))
 -- Part 2
 --
 
---local coord = {} coord[1]={47,30} coord[2]={29,59} coord[3]={56,35}
-local coord = {} coord[1]={11,20} coord[2]={10,22} coord[3]={12,20}
+local coord = {} coord[1]={47,30} coord[2]={29,59} coord[3]={56,35}
+--local coord = {} coord[1]={11,20} coord[2]={10,22} coord[3]={12,20}
+
+function round(n)
+    return math.floor(n+0.5)
+end
 
 function findClosestCorner(dist, corners, corner)
     local dmin, min = 1000,1000
@@ -194,20 +198,15 @@ function d(p1,p2)
 end
 
 function getTriangleArea(A,B,C)
-    local a,b,c = d(A,B), d(B,C),d(C,A)  
-    print("a,b,c : ",a,b,c)
-    local s = (a+b+c)/2
-    print("s : ",s,s*(s-a)*(s-b)*(s-c))
-    return math.sqrt(s*(s-a)*(s-b)*(s-c))
+    return (B[1]-A[1])*(C[2]-A[2])-(B[2]-A[2])*(C[1]-A[1])
 end
 
 function getBarycentric(P,A,B,C)
     local lambda = {}
     local D = getTriangleArea(A,B,C)
-    print(D)
-    lambda[1] = getTriangleArea(P,B,C) / D
-    lambda[2] = getTriangleArea(A,P,C) / D
-    lambda[3] = getTriangleArea(A,B,P) / D
+    lambda[1] = getTriangleArea(P,B,C)
+    lambda[2] = getTriangleArea(A,P,C)
+    lambda[3] = getTriangleArea(A,B,P)
     return lambda
 end
 
@@ -215,19 +214,25 @@ function getCoordinates(lambda, RA, RB, RC)
     local D = getTriangleArea(RA,RB,RC)
     local x = lambda[1] * RA[1] + lambda[2] * RB[1] + lambda[3] * RC[1]
     local y = lambda[1] * RA[2] + lambda[2] * RB[2] + lambda[3] * RC[2]
-    return {x,y}
+    local w = lambda[1] + lambda[2] + lambda[3]
+    return {round(x/w),round(y/w)}
 end
 
 function solveP2(graph, target)
-    local grid = buildGrid(graph)
+    local corners = findCorners(graph)
+    local A = corners[1]
+    local dA = BFS(graph,A)
+    local B = findClosestCorner(dA, corners, A)
+    local dB = BFS(graph, B)
+
     local pts = {}
     local realcoords = {}
     for p,c in pairs(coord) do table.insert(pts, p) table.insert(realcoords, c) end
-    local triangle = {findInGrid(grid,pts[1]),findInGrid(grid,pts[2]),findInGrid(grid,pts[3])}
-    local t = findInGrid(grid, target)
+    local triangle = {{dA[pts[1]], dB[pts[1]]},{dA[pts[2]], dB[pts[2]]},{dA[pts[3]], dB[pts[3]]}}
+    local t = {dA[target],dB[target]}
     local Bar = getBarycentric(t, triangle[1], triangle[2], triangle[3])
     return getCoordinates(Bar, realcoords[1], realcoords[2], realcoords[3])
 end
 
-res = solveP2(graph,7)
+res = solveP2(graph,2026)
 print("Part 2 : "..res[1]..","..res[2])
