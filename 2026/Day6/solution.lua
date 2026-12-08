@@ -1,4 +1,3 @@
-require "PriorityQueue";
 -- Parsing the input
 graph = {}
 f = io.open("puzzle.txt")
@@ -128,69 +127,6 @@ function findClosestCorner(dist, corners, corner)
         end
     end
     return min,dmin
-end
-
-function makeSquareGrid(a)
-    local grid = {}
-    for x=0,(a-1) do
-        local row = {}
-        for y=0,(a-1) do
-            row[y] = 0
-        end 
-        grid[x] = row
-    end
-    return grid
-end
-
-function findPath(start, target, graph)
-    local dist = BFS(graph, start)
-    local dtarget = dist[target]
-    local dstart = dist[start]
-    local dunit = (dstart-dtarget) / math.abs(dstart-dtarget)
-    local curr = target
-    local path = {}
-    while dtarget ~= dstart do
-        table.insert(path,curr)
-        local adj = graph[curr]
-        dtarget = dtarget + dunit
-        for _,n in pairs(adj) do
-            if dist[n] == dtarget then curr = n end
-        end
-    end
-    table.insert(path, start)
-    return path
-end
-
-function printArray(arr)
-    for _,e in pairs(arr) do io.write(e.." ") end print()
-end
-
-function printDist(dist)
-    for i,e in pairs(dist) do print(i,e) end
-end
-
-function buildGrid(graph)
-    local corners = findCorners(graph)
-    local dist = BFS(graph, corners[1])
-    table.sort(corners, function(a,b) return dist[a] < dist[b] end)
-    local starts,ends=findPath(corners[1],corners[2],graph),findPath(corners[3],corners[4],graph)   
-    local grid = makeSquareGrid(#starts)
-    for i=1,#starts do
-        local path = findPath(starts[i], ends[i],graph)
-        for j,n in pairs(path) do
-            grid[i-1][j-1] = n
-        end 
-    end
-    return grid
-end
-
-
-function findInGrid(grid, target)
-    for i,t in pairs(grid) do
-        for j,n in pairs(t) do
-            if n == target then return {i,j} end
-        end
-    end
 end
 
 function d(p1,p2)
